@@ -16,11 +16,9 @@ export default function ProductDetails({ flavor }) {
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-xs text-violet">Specifications are client-supplied and unverified.</p>
       <div className="mt-10 border border-white/10 bg-card p-6">
         <p className="text-sm text-mute">Listed price</p>
         <p className="font-display text-4xl font-bold mt-1">{product.price}</p>
-        <p className="mt-2 text-xs text-violet">Unverified, client-provided pricing. This site has no cart or checkout and does not sell this product.</p>
       </div>
       <div className="mt-10">
         <h2 className="text-xl font-bold">Listed variants</h2>

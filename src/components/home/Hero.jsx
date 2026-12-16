@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import Container from '../ui/Container.jsx';
-import voltImage from '../../assets/images/volt6.jpeg';
+import voltImage from '../../assets/images/volt1.png';
 
 const lines = ['A DIFFERENT', 'KIND OF', 'FORMULA.'];
 

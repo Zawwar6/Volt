@@ -10,7 +10,7 @@ export default function Contact() {
     <Container className="py-16 lg:py-24 grid gap-14 lg:grid-cols-[1fr_1.3fr]">
       <div>
         <h1 className="text-4xl sm:text-7xl font-extrabold leading-none">Contact</h1>
-        <p className="mt-6 text-mute max-w-sm leading-relaxed">Send a message using the form. Contact details below are placeholders set in <code className="text-snow">src/utils/constants.js</code>.</p>
+        <p className="mt-6 text-mute max-w-sm leading-relaxed">Send a message using the form.</p>
         <ul className="mt-10 space-y-5">
           {rows.map(([I, l, v]) => <li key={l} className="flex gap-4 text-sm"><I className="text-volt shrink-0" size={18} aria-hidden="true" /><div><p className="text-mute">{l}</p><p>{v}</p></div></li>)}
         </ul>
