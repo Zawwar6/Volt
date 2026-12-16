@@ -10,8 +10,8 @@ export default function Hero() {
       <div className="absolute inset-0 grain opacity-60" aria-hidden="true" />
       <Container className="relative grid min-h-[calc(100svh-72px)] items-center gap-6 py-10 sm:gap-8 sm:py-16 lg:grid-cols-2">
         <div>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="mb-4 text-sm font-medium text-volt sm:mb-6">VOLT NANO-MIT</motion.p>
-          <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-5xl xl:text-6xl">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="mb-4 text-sm font-medium text-volt sm:mb-6">NANO-MITRAGYNINE</motion.p>
+          <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-7xl xl:text-8xl">
             {lines.map((l, i) => (
               <span key={l} className="block">
                 <motion.span className="block" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}>{l}</motion.span>

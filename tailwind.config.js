@@ -8,8 +8,8 @@ export default {
         volt: '#B5FF57', violet: '#A78BFA', snow: '#F5F5F5', mute: '#929292',
       },
       fontFamily: {
-        display: ['Syne', 'Inter', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Poppins', 'system-ui', 'sans-serif'],
+        sans: ['Poppins', 'system-ui', 'sans-serif'],
       },
       boxShadow: { glow: '0 0 40px -8px rgba(181,255,87,0.45)' },
     },
