@@ -1,14 +1,14 @@
 export const product = {
   brand: 'VOLT',
-  name: 'VOLT NANO-MIT',
-  ingredient: 'Nano-Mitragynine',
+  name: 'VOLT NANO-MITRAGYNINE',
+  ingredient: 'NANO-MITRAGYNINE',
   intro:
-    "VOLT NANO-MIT is a capsule-format product featuring nano-mitragynine, presented in a convenient 10-count bottle. Designed with a clean, straightforward format that puts the product and its formulation front and center. 10 Capsules | Nano-Mitragynine",
+    "VOLT NANO-MITRAGYNINE is a capsule-format product featuring NANO-MITRAGYNINEragynine, presented in a convenient 10-count bottle. Designed with a clean, straightforward format that puts the product and its formulation front and center. 10 Capsules | NANO-MITRAGYNINEragynine",
   price: '$69.99',
 };
 
 export const specs = [
-  { label: 'Ingredient listed', value: 'Nano-Mitragynine' },
+  { label: 'Ingredient listed', value: 'NANO-MITRAGYNINE' },
   { label: 'Format', value: 'Capsules' },
   { label: 'Pack size', value: '10-count bottle' },
   { label: 'Per capsule', value: '500mg' },

@@ -20,7 +20,6 @@ export default function About() {
           {principles.map((p, i) => <Reveal key={p.t} delay={i * 0.08} className="bg-card p-8"><h2 className="text-2xl font-bold text-volt">{p.t}</h2><p className="mt-3 text-sm text-mute leading-relaxed">{p.d}</p></Reveal>)}
         </Container>
       </section>
-      <section className="py-24"><Container><ProductGallery /></Container></section>
     </>
   );
 }

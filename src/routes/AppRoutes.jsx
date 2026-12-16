@@ -17,7 +17,7 @@ export default function AppRoutes() {
       <Routes location={location} key={location.pathname}>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
-          {/* <Route path="/product" element={<Product />} /> */}
+          <Route path="/product/:flavorId" element={<Product />} />
           <Route path="/flavors" element={<Flavors />} />
           <Route path="/about" element={<About />} />
           <Route path="/safety" element={<Safety />} />
