@@ -14,17 +14,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      {/* <ProductOverview /> */}
+      <ProductOverview />
       <Specifications />
       <FlavorPreview />
-      {/* <BrandPhilosophy /> */}
-      <section className="py-24">
-      <Container>
-      <SectionHeading title="Presentation" text="Placeholder visuals. Final product photography to be supplied." />
-      <ProductGallery />
-      </Container>
-      </section>
-      <SafetyPreview /><FAQPreview />
     </>
   );
 }

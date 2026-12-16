@@ -3,7 +3,7 @@ export const product = {
   name: 'VOLT NANO-MIT',
   ingredient: 'Nano-Mitragynine',
   intro:
-    'VOLT NANO-MIT is a capsule product listed by the client as containing nano-mitragynine, supplied in a 10-count bottle.',
+    "VOLT NANO-MIT is a capsule-format product featuring nano-mitragynine, presented in a convenient 10-count bottle. Designed with a clean, straightforward format that puts the product and its formulation front and center. 10 Capsules | Nano-Mitragynine",
   price: '$69.99',
 };
 
