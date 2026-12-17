@@ -5,7 +5,7 @@ import ContactForm from '../components/ui/ContactForm.jsx';
 import { CONTACT } from '../utils/constants.js';
 export default function Contact() {
   useSEO('Contact', 'Contact VOLT. Contact details are configurable placeholders.');
-  const rows = [[Mail, 'Email', CONTACT.email], [Phone, 'Phone', CONTACT.phone], [MapPin, 'Location', CONTACT.address]];
+  const rows = [[Mail, 'Email', CONTACT.email], [MapPin, 'Location', CONTACT.address]];
   return (
     <Container className="py-16 lg:py-24 grid gap-14 lg:grid-cols-[1fr_1.3fr]">
       <div>

@@ -61,16 +61,28 @@ export default function Navbar() {
             aria-label="Primary"
             className="hidden lg:flex items-center gap-8"
           >
-            {NAV_CENTER.map((n) => (
-              <NavLink
-                key={n.to}
-                to={n.to}
-                end
-                className={link}
-              >
-                {n.label}
-              </NavLink>
-            ))}
+            {NAV_CENTER.map((n) =>
+              n.external ? (
+                <a
+                  key={n.label}
+                  href={n.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative py-2 text-sm text-snow/80 transition-colors hover:text-snow"
+                >
+                  {n.label}
+                </a>
+              ) : (
+                <NavLink
+                  key={n.to}
+                  to={n.to}
+                  end
+                  className={link}
+                >
+                  {n.label}
+                </NavLink>
+              )
+            )}
           </nav>
 
           {/* Desktop Right Navigation */}
@@ -181,28 +193,42 @@ export default function Navbar() {
                     label: 'Contact',
                   }].map((n, i) => (
                     <motion.li
-                      key={n.to}
+                      key={n.to || n.label}
                       initial={{ opacity: 0, x: -16 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.04 * i }}
                     >
-                      <NavLink
-                        to={n.to}
-                        end
-                        className={({ isActive }) =>
-                          `flex items-center justify-between rounded-xl border px-5 py-4 font-display text-2xl font-bold transition-colors ${
-                            isActive
-                              ? 'border-volt/30 bg-volt/10 text-volt'
-                              : 'border-transparent text-snow hover:border-white/10 hover:bg-white/5'
-                          }`
-                        }
-                      >
-                        <span>{n.label}</span>
+                      {n.external ? (
+                        <a
+                          href={n.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-between rounded-xl border border-transparent px-5 py-4 font-display text-2xl font-bold text-snow transition-colors hover:border-white/10 hover:bg-white/5"
+                        >
+                          <span>{n.label}</span>
+                          <span className="font-sans text-xs tracking-[0.2em] text-snow/40">
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
+                        </a>
+                      ) : (
+                        <NavLink
+                          to={n.to}
+                          end
+                          className={({ isActive }) =>
+                            `flex items-center justify-between rounded-xl border px-5 py-4 font-display text-2xl font-bold transition-colors ${
+                              isActive
+                                ? 'border-volt/30 bg-volt/10 text-volt'
+                                : 'border-transparent text-snow hover:border-white/10 hover:bg-white/5'
+                            }`
+                          }
+                        >
+                          <span>{n.label}</span>
 
-                        <span className="font-sans text-xs tracking-[0.2em] text-snow/40">
-                          {String(i + 1).padStart(2, '0')}
-                        </span>
-                      </NavLink>
+                          <span className="font-sans text-xs tracking-[0.2em] text-snow/40">
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
+                        </NavLink>
+                      )}
                     </motion.li>
                   ))}
 

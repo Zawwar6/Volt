@@ -7,7 +7,6 @@ export const SITE = {
 // Configurable placeholders. Replace with verified details before launch.
 export const CONTACT = {
   email: '[Contact email: to be supplied]',
-  phone: '[Phone number: to be supplied]',
   address: '[Business address: to be supplied]',
 };
 
@@ -16,6 +15,7 @@ export const NAV_CENTER = [
   // { to: '/product', label: 'Product' },
   { to: '/flavors', label: 'Flavors' },
   { to: '/about', label: 'About' },
+  { href: '/lab-report.pdf', label: 'Lab Report', external: true },
 ];
 export const NAV_INFO = [
   { to: '/safety', label: 'Safety' },
