@@ -6,7 +6,7 @@ export const SITE = {
 
 // Configurable placeholders. Replace with verified details before launch.
 export const CONTACT = {
-  email: '[Contact email: to be supplied]',
+  email: 'sales@thevoltbrand.com',
   address: '[Business address: to be supplied]',
 };
 
