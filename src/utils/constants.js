@@ -14,13 +14,10 @@ export const NAV_CENTER = [
   { to: '/', label: 'Home' },
   // { to: '/product', label: 'Product' },
   { to: '/flavors', label: 'Flavors' },
-  { to: '/about', label: 'About' },
-  { href: '/lab-report.pdf', label: 'Lab Report', external: true },
-];
-export const NAV_INFO = [
+  { href: 'https://drive.google.com/file/d/1EYcA4bli1wMRmrBV-iVb5xcL8n1xXwy5/view?usp=drive_link', label: 'Lab Report', external: true },
   { to: '/safety', label: 'Safety' },
-  { to: '/faq', label: 'FAQ' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 export const NOTICE =
-  'Product information on this site was supplied by the client and has not been independently verified. Nothing here is medical advice, and nothing here states that the product is safe, effective, or legal in any jurisdiction.';
+  'This product is intended exclusively for adults aged 21 years or older. It contains Mitragynine and may be addictive or habit-forming. This product is not intended for daily use.';

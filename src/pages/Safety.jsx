@@ -1,35 +1,89 @@
-import { FileText, FlaskConical, Landmark } from 'lucide-react';
 import useSEO from '../hooks/useSEO.js';
 import Container from '../components/ui/Container.jsx';
 import Disclaimer from '../components/common/Disclaimer.jsx';
 import Reveal from '../components/common/Reveal.jsx';
-const notices = [
-  { t: 'Verification required', d: 'Product composition and safety information must be verified through official documentation before anyone relies on it. The specifications on this site were supplied by the client.' },
-  { t: 'No medical advice', d: 'Nothing on this site is medical advice. This site does not state or imply that the product is safe for consumption. Speak with a qualified healthcare professional about any health question.' },
-  { t: 'Legal restrictions vary', d: 'Laws and regulations differ by country, state, and local area, and they can change. Confirm the rules that apply to you with official sources.' },
-  { t: 'Age notice', d: 'Product information here is not directed at minors. Check the minimum age requirements that apply where you live.' },
+
+const warnings = [
+  'FOR ADULT USE ONLY. MUST BE 21 YEARS OF AGE OR OLDER TO PURCHASE OR CONSUME.',
+  'KEEP OUT OF REACH OF CHILDREN AND PETS.',
+  'UNDERAGE SALES ARE STRICTLY PROHIBITED.',
+  'THIS PRODUCT CONTAINS MITRAGYNINE.',
+  'MITRAGYNA SPECIOSA MAY BE ADDICTIVE AND HABIT-FORMING.',
+  'THIS PRODUCT IS NOT INTENDED FOR DAILY USE.',
+  'DO NOT CONSUME MORE THAN ONE SERVING WITHIN A 48-HOUR PERIOD.',
+  'DO NOT COMBINE WITH ALCOHOL, OPIOIDS, SEDATIVES, OR OTHER SUBSTANCES THAT MAY CAUSE ADVERSE INTERACTIONS.',
+  'DO NOT USE IF PREGNANT OR BREASTFEEDING.',
+  'DO NOT DRIVE OR OPERATE HEAVY MACHINERY AFTER CONSUMPTION.',
+  'CONSULT A QUALIFIED HEALTHCARE PROFESSIONAL BEFORE USE, ESPECIALLY IF YOU HAVE A MEDICAL CONDITION OR ARE TAKING MEDICATIONS.',
 ];
-const docs = [
-  { icon: FileText, t: 'Product label and ingredient documentation', s: 'Not yet supplied' },
-  { icon: FlaskConical, t: 'Third-party laboratory test reports', s: 'Not yet supplied' },
-  { icon: Landmark, t: 'Regulatory and legal review summary', s: 'Pending' },
-];
+
 export default function Safety() {
-  useSEO('Safety & Regulatory', 'Safety and regulatory notices for VOLT NANO-MIT, with placeholders for verified documentation.');
+  useSEO('Safety & Regulatory', 'Safety, product composition, legal, FDA, and age restrictions for VOLT NANO-MIT.');
   return (
     <Container className="py-16 lg:py-24">
       <h1 className="text-4xl sm:text-7xl font-extrabold leading-none">Safety &amp; regulatory</h1>
-      <div className="mt-12 max-w-3xl"><Disclaimer link={false} /></div>
-      <div className="mt-14 grid gap-5 md:grid-cols-2">
-        {notices.map((n, i) => <Reveal key={n.t} delay={i * 0.06} className="border border-white/10 bg-card p-8"><h2 className="text-xl font-bold">{n.t}</h2><p className="mt-3 text-sm text-mute leading-relaxed">{n.d}</p></Reveal>)}
+
+      <div className="mt-12 max-w-3xl">
+        <Disclaimer link={false} />
+        <Reveal className="border border-white/10 bg-card p-8">
+          <h2 className="text-2xl font-bold text-volt">Safety Disclaimer</h2>
+          <p className="mt-4 text-sm text-mute leading-relaxed">
+            This product contains Mitragynine, a naturally occurring alkaloid found in Mitragyna speciosa (kratom).
+            This product is intended exclusively for adults aged 21 years or older. Please read all warnings,
+            usage restrictions, and safety information before consumption.
+          </p>
+        </Reveal>
       </div>
-      <h2 className="mt-20 text-3xl font-bold">Verified documentation</h2>
-      <p className="mt-3 text-mute max-w-xl text-sm">Placeholders only. No test results or certifications are claimed. Documents will be listed once supplied and verified.</p>
-      <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
-        {docs.map(({ icon: I, t, s }) => (
-          <li key={t} className="flex items-center gap-4 py-5"><I className="text-violet shrink-0" aria-hidden="true" /><span className="flex-1">{t}</span><span className="text-xs border border-white/15 px-3 py-1 text-mute">{s}</span></li>
-        ))}
-      </ul>
+
+      <div className="mt-8 grid gap-5 md:grid-cols-2">
+        <Reveal className="border border-white/10 bg-card p-8">
+          <h2 className="text-2xl font-bold text-volt">Product Composition</h2>
+          <p className="mt-4 text-sm text-mute leading-relaxed">
+            THIS PRODUCT DOES NOT CONTAIN 7-HYDROXYMITRAGYNINE (7-OH), PSEUDOINDOXYL (PSEUDO), OR MGM.
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.06} className="border border-white/10 bg-card p-8">
+          <h2 className="text-2xl font-bold text-volt">Age &amp; Legal Restrictions</h2>
+          <p className="mt-4 text-sm text-mute leading-relaxed">
+            Purchasers must be at least 21 years of age. Customers are responsible for complying with applicable
+            federal, state, and local laws regarding the purchase, possession, and use of this product.
+          </p>
+        </Reveal>
+      </div>
+
+      <Reveal className="mt-8 border border-white/10 bg-card p-8">
+        <h2 className="text-2xl font-bold text-volt">Important Warnings</h2>
+        <ul className="mt-5 space-y-3 text-sm text-mute leading-relaxed">
+          {warnings.map((warning) => (
+            <li key={warning} className="flex gap-3">
+              <span className="text-volt" aria-hidden="true">•</span>
+              <span>{warning}</span>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+
+      <div className="mt-8 grid gap-5 md:grid-cols-2">
+        <Reveal className="border border-white/10 bg-card p-8">
+          <h2 className="text-2xl font-bold text-volt">Legal &amp; Liability Disclaimer</h2>
+          <p className="mt-4 text-sm text-mute leading-relaxed">
+            By purchasing or using this product, you acknowledge that its consumption may involve health complications
+            including adverse reactions. The consumer assumes responsibility for the proper use, handling, and storage
+            of this product. To the fullest extent permitted by applicable law, the manufacturer, distributor, and reseller
+            disclaim liability arising from misuse, unauthorized use, or failure to follow the product's warnings and instructions.
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.06} className="border border-white/10 bg-card p-8">
+          <h2 className="text-2xl font-bold text-volt">FDA Disclaimer</h2>
+          <p className="mt-4 text-sm text-mute leading-relaxed">
+            This product has not been approved by the U.S. Food and Drug Administration (FDA) for therapeutic use.
+            The statements regarding this product have not been evaluated by the FDA. This product is not intended
+            to diagnose, treat, cure, or prevent any disease.
+          </p>
+        </Reveal>
+      </div>
     </Container>
   );
 }

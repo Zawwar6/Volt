@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { createPortal } from 'react-dom';
 import { Zap, ChevronDown } from 'lucide-react';
 import useScrollPosition from '../../hooks/useScrollPosition.js';
-import { NAV_CENTER, NAV_INFO } from '../../utils/constants.js';
+import { NAV_CENTER } from '../../utils/constants.js';
 
 const link = ({ isActive }) =>
   `relative py-2 text-sm transition-colors ${
@@ -41,7 +41,7 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const infoActive = NAV_INFO.some((n) => n.to === pathname);
+ 
 
   return (
     <>
@@ -89,51 +89,12 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-8">
 
             <div className="relative group">
-              <button
-                className={`flex items-center gap-1 text-sm py-2 ${
-                  infoActive
-                    ? 'text-volt'
-                    : 'text-snow/80 hover:text-snow'
-                }`}
-                aria-haspopup="true"
-              >
-                Safety &amp; FAQ
-                <ChevronDown size={14} />
-              </button>
 
               <div className="absolute right-0 top-full hidden group-hover:block group-focus-within:block pt-2">
                 <div className="bg-card border border-white/10 min-w-[160px] py-2">
-                  {NAV_INFO.map((n) => (
-                    <NavLink
-                      key={n.to}
-                      to={n.to}
-                      className={({ isActive }) =>
-                        `block px-4 py-2 text-sm ${
-                          isActive
-                            ? 'text-volt'
-                            : 'text-snow/80 hover:text-snow hover:bg-white/5'
-                        }`
-                      }
-                    >
-                      {n.label}
-                    </NavLink>
-                  ))}
                 </div>
               </div>
             </div>
-
-            <NavLink
-              to="/contact"
-              className={({ isActive }) =>
-                `text-sm px-5 py-2 border transition-colors ${
-                  isActive
-                    ? 'border-volt text-volt'
-                    : 'border-white/20 hover:border-volt hover:text-volt'
-                }`
-              }
-            >
-              Contact
-            </NavLink>
           </div>
 
           {/* Mobile Toggle */}
@@ -188,7 +149,7 @@ export default function Navbar() {
               >
                 <ul className="mx-auto  mt-10 max-w-2xl px-5 py-6 space-y-2">
 
-                  {[...NAV_CENTER, ...NAV_INFO, {
+                  {[...NAV_CENTER, {
                     to: '/contact',
                     label: 'Contact',
                   }].map((n, i) => (
