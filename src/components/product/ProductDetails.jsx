@@ -5,9 +5,7 @@ export default function ProductDetails({ flavor }) {
   return (
     <div>
       <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-volt">{flavor.name} variant</p>
-      <h1 className="text-4xl sm:text-6xl font-extrabold leading-none">{product.name}</h1>
-      <p className="mt-4 text-lg font-semibold" style={{ color: flavor.accent }}>{flavor.name}</p>
-      <p className="mt-2 text-mute leading-relaxed">{flavor.text}</p>
+      <h1 className="text-4xl sm:text-4xl font-extrabold leading-none">{product.name}</h1>
       <p className="mt-6 text-mute leading-relaxed max-w-xl">{product.intro}</p>
       <dl className="mt-10 border-t border-white/10">
         {specs.map((s) => (
