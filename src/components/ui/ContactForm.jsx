@@ -16,6 +16,7 @@ export default function ContactForm() {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [sendError, setSendError] = useState('');
 
   const change = (e) => setValues({ ...values, [e.target.name]: e.target.value });
   const submit = async (e) => {
@@ -24,16 +25,31 @@ export default function ContactForm() {
     setErrors(errs);
     if (Object.keys(errs).length) return;
     setStatus('sending');
+    setSendError('');
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(values),
       });
-      if (!response.ok) throw new Error('Contact request failed');
+      const body = await response.text();
+      let result;
+      try {
+        result = JSON.parse(body);
+      } catch {
+        throw new Error(
+          response.status === 404
+            ? 'The contact service is unavailable. Run the app with Vercel CLI or deploy it to Vercel.'
+            : 'The contact service returned an unexpected response. Check the deployment logs.'
+        );
+      }
+      if (!response.ok) {
+        throw new Error(result.error || `The contact service returned HTTP ${response.status}.`);
+      }
       setStatus('success');
       setValues(empty);
-    } catch {
+    } catch (error) {
+      setSendError(error instanceof Error ? error.message : 'Unable to reach the contact service.');
       setStatus('error');
     }
   };
@@ -66,7 +82,7 @@ export default function ContactForm() {
   return (
     <form onSubmit={submit} noValidate className="space-y-5">
       {status === 'error' && (
-        <div role="alert" className="flex gap-3 border border-[#FF8CA5]/40 bg-[#FF8CA5]/5 p-4 text-sm"><AlertCircle size={18} className="text-[#FF8CA5] shrink-0" aria-hidden="true" /> Message could not be sent. Check your connection and try again.</div>
+        <div role="alert" className="flex gap-3 border border-[#FF8CA5]/40 bg-[#FF8CA5]/5 p-4 text-sm"><AlertCircle size={18} className="text-[#FF8CA5] shrink-0" aria-hidden="true" /> {sendError || 'Message could not be sent. Check your connection and try again.'}</div>
       )}
       <div className="grid gap-5 sm:grid-cols-2">{field('name', 'Name')}{field('email', 'Email', { type: 'email' })}</div>
       {field('subject', 'Subject')}
