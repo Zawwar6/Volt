@@ -40,7 +40,9 @@ export default async function handler(req, res) {
   }
 
   if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
-    return res.status(500).json({ error: 'Email service is not configured' });
+    return res.status(500).json({
+      error: 'Email is not configured. Add GMAIL_USER and GMAIL_APP_PASSWORD to your Vercel environment variables, then redeploy.',
+    });
   }
 
   try {
@@ -70,6 +72,8 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true });
   } catch (error) {
     console.error('Contact email failed:', error);
-    return res.status(500).json({ error: 'Could not send message' });
+    return res.status(500).json({
+      error: 'Gmail could not deliver the message. Check the Gmail App Password and server logs.',
+    });
   }
 }
