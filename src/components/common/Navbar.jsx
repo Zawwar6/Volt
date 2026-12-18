@@ -149,10 +149,7 @@ export default function Navbar() {
               >
                 <ul className="mx-auto  mt-10 max-w-2xl px-5 py-6 space-y-2">
 
-                  {[...NAV_CENTER, {
-                    to: '/contact',
-                    label: 'Contact',
-                  }].map((n, i) => (
+                  {NAV_CENTER.map((n, i) => (
                     <motion.li
                       key={n.to || n.label}
                       initial={{ opacity: 0, x: -16 }}

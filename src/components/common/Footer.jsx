@@ -3,7 +3,7 @@ import { Logo } from './Navbar.jsx';
 import Container from '../ui/Container.jsx';
 import { NAV_CENTER, SITE, NOTICE } from '../../utils/constants.js';
 export default function Footer() {
-  const links = [...NAV_CENTER, { to: '/contact', label: 'Contact' }];
+  const links = [...NAV_CENTER,];
   return (
     <footer className="border-t border-white/10 bg-deep mt-24">
       <Container className="py-14 grid gap-10 md:grid-cols-[1.2fr_1fr]">
