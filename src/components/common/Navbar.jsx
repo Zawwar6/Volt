@@ -66,8 +66,6 @@ export default function Navbar() {
                 <a
                   key={n.label}
                   href={n.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="relative py-2 text-sm text-snow/80 transition-colors hover:text-snow"
                 >
                   {n.label}
@@ -159,8 +157,6 @@ export default function Navbar() {
                       {n.external ? (
                         <a
                           href={n.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
                           className="flex items-center justify-between rounded-xl border border-transparent px-5 py-4 font-display text-2xl font-bold text-snow transition-colors hover:border-white/10 hover:bg-white/5"
                         >
                           <span>{n.label}</span>

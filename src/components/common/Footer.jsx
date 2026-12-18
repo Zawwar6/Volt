@@ -17,8 +17,6 @@ export default function Footer() {
               <a
                 key={l.label}
                 href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="text-snow/70 hover:text-volt transition-colors"
               >
                 {l.label}

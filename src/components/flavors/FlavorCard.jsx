@@ -18,7 +18,6 @@ export default function FlavorCard({ flavor, index = 0 }) {
         />
       </Link>
       <h3 className="relative mt-6 text-2xl font-bold" style={{ color: flavor.accent }}>{flavor.name}</h3>
-      <p className="relative mt-2 text-sm text-mute leading-relaxed">{flavor.text}</p>
     </motion.article>
   );
 }

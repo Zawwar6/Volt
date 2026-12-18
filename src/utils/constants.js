@@ -7,7 +7,7 @@ export const SITE = {
 // Configurable placeholders. Replace with verified details before launch.
 export const CONTACT = {
   email: 'sales@thevoltbrand.com',
-  address: '[Business address: to be supplied]',
+  address: '1270 N Wickham Rd Melbourne, FL 32935',
 };
 
 export const NAV_CENTER = [
