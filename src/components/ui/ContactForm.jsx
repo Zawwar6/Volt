@@ -25,18 +25,25 @@ export default function ContactForm() {
     if (Object.keys(errs).length) return;
     setStatus('sending');
     try {
-      // No backend is connected. Replace this with a real request to your form endpoint.
-      await new Promise((r) => setTimeout(r, 700));
-      setStatus('success'); setValues(empty);
-    } catch { setStatus('error'); }
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      });
+      if (!response.ok) throw new Error('Contact request failed');
+      setStatus('success');
+      setValues(empty);
+    } catch {
+      setStatus('error');
+    }
   };
 
   if (status === 'success') {
     return (
       <div role="status" className="border border-volt/40 bg-volt/5 p-8">
         <CheckCircle2 className="text-volt" aria-hidden="true" />
-        <h3 className="mt-4 text-2xl font-bold">Message ready to send</h3>
-        <p className="mt-2 text-mute text-sm">This demo form is not connected to a server yet, so nothing was transmitted. Connect a form endpoint before launch.</p>
+        <h3 className="mt-4 text-2xl font-bold">Message sent</h3>
+        <p className="mt-2 text-mute text-sm">Thanks for contacting us. We will get back to you soon.</p>
         <Button variant="ghost" className="mt-6" onClick={() => setStatus('idle')}>Write another message</Button>
       </div>
     );
